@@ -7,11 +7,12 @@ import java.util.Scanner;
 
 public class AppTestRunner {
     public static String run(String input) {
-        Scanner scanner = TestUtil.genScanner(input + "\n종료");
+        Scanner scanner = TestUtil.genScanner(input + "\nexit");
 
         ByteArrayOutputStream output = TestUtil.setOutToByteArray();
 
-        new App(scanner).run();
+        AppContext.renew(scanner);
+        new App().run();
 
         return output.toString();
     }
