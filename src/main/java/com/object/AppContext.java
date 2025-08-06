@@ -1,9 +1,9 @@
-package org.example.domain;
+package com.object;
 
-import org.example.domain.article.controller.ArticleController;
-import org.example.domain.article.repository.ArticleRepository;
-import org.example.domain.article.service.ArticleService;
-import org.example.domain.system.controller.SystemController;
+import com.object.domain.article.controller.ArticleController;
+import com.object.domain.article.repository.ArticleRepository;
+import com.object.domain.article.service.ArticleService;
+import com.object.domain.system.controller.SystemController;
 
 import java.util.Scanner;
 

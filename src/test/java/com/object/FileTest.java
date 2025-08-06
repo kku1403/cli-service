@@ -1,8 +1,8 @@
-package org.example.domain;
+package com.object;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.example.domain.article.entity.Article;
+import com.object.domain.article.entity.Article;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,6 +1,6 @@
-package org.example.domain;
+package com.object;
 
-import org.example.standard.util.TestUtil;
+import com.object.standard.util.TestUtil;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Scanner;

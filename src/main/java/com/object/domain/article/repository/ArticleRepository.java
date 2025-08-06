@@ -1,10 +1,10 @@
-package org.example.domain.article.repository;
+package com.object.domain.article.repository;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import org.example.domain.AppContext;
-import org.example.domain.article.entity.Article;
+import com.object.AppContext;
+import com.object.domain.article.entity.Article;
 
 import java.io.File;
 import java.io.IOException;

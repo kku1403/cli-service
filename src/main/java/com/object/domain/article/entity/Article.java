@@ -1,4 +1,4 @@
-package org.example.domain.article.entity;
+package com.object.domain.article.entity;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;

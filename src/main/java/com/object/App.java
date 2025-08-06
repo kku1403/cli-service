@@ -1,6 +1,6 @@
-package org.example.domain;
+package com.object;
 
-import org.example.domain.article.controller.ArticleController;
+import com.object.domain.article.controller.ArticleController;
 import java.util.*;
 
 public class App {
@@ -15,14 +15,14 @@ public class App {
         while(true) {
             //입력값 처리
             System.out.print("명령어 : ");
-            String[] input = sc.nextLine().split(" ");
-            String command = input[0];
-            String id = input.length > 1 ? input[1].trim() : "";
+            String input = sc.nextLine();
+            Rq rq = new Rq(input);
+            String command = rq.getCommand();
 
             //명령어 분기
             switch(command) {
                 case "write" -> articleController.writeArticle();
-                case "update" -> articleController.updateArticle(id);
+                case "update" -> articleController.updateArticle(rq);
                 case "save" -> articleController.saveArticles();
                 case "list" -> articleController.listArticles();
                 case "exit" -> {

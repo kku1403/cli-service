@@ -1,4 +1,4 @@
-package org.example.standard.util;
+package com.object.standard.util;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;

@@ -1,15 +1,15 @@
-package org.example.domain.article.service;
+package com.object.domain.article.service;
 
-import org.example.domain.AppContext;
-import org.example.domain.article.entity.Article;
-import org.example.domain.article.repository.ArticleRepository;
+import com.object.AppContext;
+import com.object.domain.article.entity.Article;
+import com.object.domain.article.repository.ArticleRepository;
 
 import java.io.IOException;
 import java.util.List;
 
 public class ArticleService {
 
-    ArticleRepository articleRepository = AppContext.articleRepository;
+    private final ArticleRepository articleRepository = AppContext.articleRepository;
 
     public Article findById(int id) {
         return articleRepository.findById(id);

@@ -1,31 +1,30 @@
-package org.example.domain.article.controller;
+package com.object.domain.article.controller;
 
-import org.example.domain.AppContext;
-import org.example.domain.article.entity.Article;
-import org.example.domain.article.service.ArticleService;
+import com.object.AppContext;
+import com.object.Rq;
+import com.object.domain.article.entity.Article;
+import com.object.domain.article.service.ArticleService;
 
 import java.io.IOException;
 import java.util.Scanner;
 
 public class ArticleController {
-    Scanner sc = AppContext.scanner;
-    ArticleService articleService = AppContext.articleService;
+    private final Scanner sc = AppContext.scanner;
+    private final ArticleService articleService = AppContext.articleService;
 
-    public void updateArticle(String id) {
-        int targetId;
+    public void updateArticle(Rq rq) {
+        int targetId = rq.getIdParam();;
 
 
-        try {
-            targetId = Integer.parseInt(id);
-        } catch (Exception e) {
-            System.out.println("다시 입력해주세요. (형식: update [id])\n");
+        if (targetId == -1) {
+            printMessage("다시 입력해주세요. (형식: update [id])");
             return;
         }
 
 
         Article targetArticle = articleService.findById(targetId);
         if(targetArticle == null) {
-            System.out.printf("%d번 게시글이 존재하지 않습니다.\n", targetId);
+            printMessage(String.format("%d번 게시글이 존재하지 않습니다.", targetId));
             return;
         }
 
@@ -39,24 +38,24 @@ public class ArticleController {
         articleService.update(targetArticle, newTitle, newContent);
 
 
-        System.out.println("=> 게시글이 수정되었습니다.\n");
+        printMessage("게시글이 수정되었습니다.");
     }
 
     public void saveArticles() {
         try {
             articleService.save();
-            System.out.println("=> 저장되었습니다.\n");
-        } catch(IOException e) {
-            System.out.println("=> 저장에 실패했습니다.\n");
+            printMessage("저장되었습니다.");
+        } catch (IOException e) {
+            handleIOException("저장");
         }
     }
 
     public void loadArticlesAndLastId() {
         try {
             articleService.load();
-            System.out.println("데이터가 로드되었습니다.\n");
-        } catch(IOException e) {
-            System.out.println("데이터 로드에 실패했습니다.\n");
+            printMessage("데이터가 로드되었습니다.");
+        } catch (IOException e) {
+            handleIOException("데이터 로드");
         }
     }
 
@@ -67,8 +66,7 @@ public class ArticleController {
         String content = sc.nextLine().trim();
 
         articleService.write(title, content);
-        System.out.println("=> 게시글이 등록되었습니다.");
-        System.out.println();
+        printMessage("게시글이 등록되었습니다.");
     }
 
     public void listArticles() {
@@ -81,4 +79,11 @@ public class ArticleController {
         System.out.println(sb);
     }
 
+    private void printMessage(String message) {
+        System.out.println("=> " + message + "\n");
+    }
+
+    private void handleIOException(String action) {
+        System.out.printf("=> %s에 실패했습니다.\n\n", action);
+    }
 }
