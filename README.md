@@ -1,5 +1,11 @@
 # 기능 정리 및 테스트 설명
 
+## 🔍 Rq
+- `getCommand`, `getParam`, `getIdParam`
+  - 명령어와 단일 인자(int/String )가 들어올 것으로 예상하여 작성
+
+---
+
 ## 📦 AppContext
 - `renew(Scanner sc, String fp)` 변경
     - 실제 실행과 테스트 시 파일 경로를 다르게 하기 위해 filePath를 매개변수로 받도록 변경
