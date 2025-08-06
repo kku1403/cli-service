@@ -8,8 +8,11 @@ public class App {
     ArticleController articleController = AppContext.articleController;
 
     public void run() {
-        while(true) {
 
+        //초기 데이터 로드
+        articleController.loadArticlesAndLastId();
+
+        while(true) {
             //입력값 처리
             System.out.print("명령어 : ");
             String[] input = sc.nextLine().split(" ");
@@ -18,13 +21,15 @@ public class App {
 
             //명령어 분기
             switch(command) {
+                case "write" -> articleController.writeArticle();
                 case "update" -> articleController.updateArticle(id);
+                case "save" -> articleController.saveArticles();
                 case "list" -> articleController.listArticles();
                 case "exit" -> {
-                    System.out.println("프로그램을 종료합니다.");
+                    System.out.println("=> 프로그램을 종료합니다.\n");
                     return;
                 }
-                default -> System.out.println("다시 입력해주세요.");
+                default -> System.out.println("=> 다시 입력해주세요.\n");
             }
         }
     }

@@ -4,6 +4,7 @@ import org.example.domain.AppContext;
 import org.example.domain.article.entity.Article;
 import org.example.domain.article.service.ArticleService;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class ArticleController {
@@ -17,7 +18,7 @@ public class ArticleController {
         try {
             targetId = Integer.parseInt(id);
         } catch (Exception e) {
-            System.out.println("다시 입력해주세요. (형식: update [id])");
+            System.out.println("다시 입력해주세요. (형식: update [id])\n");
             return;
         }
 
@@ -30,15 +31,44 @@ public class ArticleController {
 
 
         System.out.printf("제목 (현재: %s): ", targetArticle.getTitle());
-        String newTitle = sc.nextLine();
+        String newTitle = sc.nextLine().trim();
         System.out.printf("내용 (현재: %s): ", targetArticle.getContent());
-        String newContent = sc.nextLine();
+        String newContent = sc.nextLine().trim();
 
 
         articleService.update(targetArticle, newTitle, newContent);
 
 
         System.out.println("=> 게시글이 수정되었습니다.\n");
+    }
+
+    public void saveArticles() {
+        try {
+            articleService.save();
+            System.out.println("=> 저장되었습니다.\n");
+        } catch(IOException e) {
+            System.out.println("=> 저장에 실패했습니다.\n");
+        }
+    }
+
+    public void loadArticlesAndLastId() {
+        try {
+            articleService.load();
+            System.out.println("데이터가 로드되었습니다.\n");
+        } catch(IOException e) {
+            System.out.println("데이터 로드에 실패했습니다.\n");
+        }
+    }
+
+    public void writeArticle(){
+        System.out.print("제목: ");
+        String title = sc.nextLine().trim();
+        System.out.print("내용: ");
+        String content = sc.nextLine().trim();
+
+        articleService.write(title, content);
+        System.out.println("=> 게시글이 등록되었습니다.");
+        System.out.println();
     }
 
     public void listArticles() {

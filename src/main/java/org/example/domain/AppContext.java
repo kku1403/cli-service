@@ -9,13 +9,17 @@ import java.util.Scanner;
 
 public class AppContext {
     public static Scanner scanner;
+    public static String filePath;
+
     public static ArticleRepository articleRepository;
     public static ArticleService articleService;
     public static ArticleController articleController;
     public static SystemController systemController;
 
-    public static void renew(Scanner sc) {
+    public static void renew(Scanner sc, String fp) {
         scanner = sc;
+        filePath = fp;
+
         articleRepository = new ArticleRepository();
         articleService = new ArticleService();
         articleController = new ArticleController();
@@ -23,6 +27,6 @@ public class AppContext {
     }
 
     public static void renew() {
-        renew(new Scanner(System.in));
+        renew(new Scanner(System.in), "db/articles.json");
     }
 }

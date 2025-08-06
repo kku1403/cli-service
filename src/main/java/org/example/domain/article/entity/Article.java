@@ -1,10 +1,12 @@
 package org.example.domain.article.entity;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
+@NoArgsConstructor //jackson 사용하려면 기본 생성자 꼭 있어야 함
 public class Article {
     private int id;
     private String title;
